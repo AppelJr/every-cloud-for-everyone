@@ -60,5 +60,81 @@ swift test
 ```
 
 ## License
+## Sovereignty License 2.2.2
 
-MIT — see [LICENSE](LICENSE).
+Schedule A — Commercial Royalty Schedule
+
+Schedule version: A-1.0
+Associated license: SOVEREIGNTY LICENSE 2.2.2
+
+This schedule must be completed and approved before Commercial Exploitation is authorized.
+
+A.1 Commercial authorization
+
+The commercial agreement must identify the authorized commercial licensee; covered repositories and artifacts; authorized activities; geographic scope if restricted; authorization period; permitted distributors and intermediaries; and reporting and payment responsibility.
+
+A.2 Royalty calculation
+
+The selected model and actual rate must be documented in an executed schedule:
+
+Model	Rate
+Revenue-based	To be specified in executed schedule
+Usage-based	To be specified in executed schedule
+Fixed fee	To be specified in executed schedule
+Hybrid	Components and rates to be specified
+A.3 Accounting
+
+The schedule must define Gross Attributable Revenue; permitted deductions; refund and chargeback treatment; usage measurement; currency and conversion; reporting period; payment deadline; responsible reporting entity; and audit procedure.
+
+A.4 No authorization by omission
+
+An incomplete or unsigned Schedule A creates neither a calculable royalty rate nor commercial rights. Commercial Exploitation requires a completed, valid commercial authorization.
+
+Schedule B — Repository Ownership Manifest
+
+Every repository must identify the materials to which this license applies. The manifest must not claim verified ownership or authority until supporting evidence exists.
+```
+{
+  "manifest_type": "sovereignty-ownership-manifest",
+  "manifest_version": "1.0.0",
+  "license": {
+    "name": "SOVEREIGNTY LICENSE",
+    "version": "2.2.2",
+    "document_digest_algorithm": "SHA3-512",
+    "document_digest": "GENERATE_FROM_FINAL_PUBLISHED_DOCUMENT"
+  },
+  "repository": {
+    "name": "REPOSITORY_NAME",
+    "url": "REPOSITORY_URL",
+    "default_branch": "DEFAULT_BRANCH"
+  },
+  "ownership": {
+    "licensor": "IDENTIFIED_LAWFUL_OWNER",
+    "authority_verified": false,
+    "verification_evidence": []
+  },
+  "covered_materials": [],
+  "excluded_materials": [],
+  "third_party_dependencies": [],
+  "commercial_authorization": {
+    "enabled": false,
+    "schedule": null
+  },
+  "version_history": {
+    "previous_version": null,
+    "previous_digest": null
+  }
+}
+```
+Schedule C — Version and integrity record
+
+Every published release must preserve: license name and version; actual publication and effective dates; previous version and its preserved digest; current digest generated from exact published bytes; digest algorithm SHA3-512; change summary; identified lawful approval authority; and immutable release artifact. A digest must not be represented as verified until calculated from final bytes.
+
+Schedule D — Change history
+
+Version	Description
+1.2	Earlier distribution-ledger and recorded-distribution royalty framework
+2.2.2	Revised commercial-exploitation model, royalty accounting, immutable version history, ownership boundaries, and provenance requirements
+Historical versions must remain preserved. This history does not independently establish publication or legal effectiveness of an earlier version.
+
+END OF SOVEREIGNTY LICENSE 2.2.2
