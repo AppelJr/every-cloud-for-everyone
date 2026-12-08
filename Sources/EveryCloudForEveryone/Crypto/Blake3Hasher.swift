@@ -1,32 +1,76 @@
 import Foundation
-import Crypto
+import BLAKE3
 
-/// Computes integrity hashes over arbitrary data using a Blake3-shaped API.
-///
-/// **Current algorithm: SHA-256** (from `swift-crypto`).
-/// The struct exposes the same interface that a native Blake3 implementation
-/// would use, so callers need no changes when a dedicated Blake3 Swift package
-/// is wired in. CryptoSwift (>= 1.8.3, the version range used here) does not
-/// ship a Blake3 implementation.
 public struct Blake3Hasher: Sendable {
 
-    // MARK: - Hash
+    public static let algorithm = "BLAKE3-XOF-1024"
+    public static let digestByteCount = 128
+    public static let digestHexCount = 256
 
-    /// Returns the hex-encoded SHA-256 digest of `data`.
     public static func hash(_ data: Data) -> String {
-        let digest = SHA256.hash(data: data)
-        return digest.compactMap { String(format: "%02x", $0) }.joined()
+        var hasher = Blake3()
+        hasher.update(data: Array(data))
+
+        let digest = hasher.finalize(
+            length: digestByteCount
+        )
+
+        precondition(digest.count == digestByteCount)
+
+        return digest.map {
+            String(format: "%02x", $0)
+        }.joined()
     }
 
-    /// Returns the hex-encoded SHA-256 digest of a UTF-8 encoded string.
     public static func hash(_ string: String) -> String {
         hash(Data(string.utf8))
     }
 
-    // MARK: - Verification
+    public static func verify(
+        data: Data,
+        expectedHex: String
+    ) -> Bool {
 
-    /// Returns `true` when `data` hashes to `expectedHex`.
-    public static func verify(data: Data, expectedHex: String) -> Bool {
-        hash(data) == expectedHex.lowercased()
+        guard expectedHex.utf8.count == digestHexCount,
+              let expected = decodeHex(expectedHex),
+              expected.count == digestByteCount else {
+            return false
+        }
+
+        guard let actual = decodeHex(hash(data)) else {
+            return false
+        }
+
+        var difference: UInt8 = 0
+
+        for index in 0..<digestByteCount {
+            difference |= actual[index] ^ expected[index]
+        }
+
+        return difference == 0
+    }
+
+    private static func decodeHex(_ hex: String) -> [UInt8]? {
+        let bytes = Array(hex.utf8)
+
+        guard bytes.count == digestHexCount else {
+            return nil
+        }
+
+        var output = [UInt8]()
+        output.reserveCapacity(digestByteCount)
+
+        for index in stride(from: 0, to: bytes.count, by: 2) {
+            guard let value = UInt8(
+                String(decoding: bytes[index...index + 1], as: UTF8.self),
+                radix: 16
+            ) else {
+                return nil
+            }
+
+            output.append(value)
+        }
+
+        return output
     }
 }
