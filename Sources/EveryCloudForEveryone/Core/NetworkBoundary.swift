@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// Production outbound HTTPS transport.
 /// Network access is enabled at initialization. Explicit lockdown invalidates
