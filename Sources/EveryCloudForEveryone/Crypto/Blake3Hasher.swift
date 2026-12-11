@@ -8,11 +8,11 @@ public struct Blake3Hasher: Sendable {
     public static let digestHexCount = 256
 
     public static func hash(_ data: Data) -> String {
-        var hasher = Blake3()
-        hasher.update(data: Array(data))
+        var hasher = BLAKE3Hasher()
+        hasher.update(Array(data))
 
         let digest = hasher.finalize(
-            length: digestByteCount
+            outputLength: digestByteCount
         )
 
         precondition(digest.count == digestByteCount)
