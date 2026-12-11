@@ -33,7 +33,7 @@ public struct ParallelCloudSealingAdapter: Sendable {
         guard !taskID.isEmpty, !plaintext.isEmpty, !passphrase.isEmpty else {
             throw ParallelCloudSealingError.invalidInput
         }
-        let digest = Self.sha256(plaintext)
+        let digest = Self.blake3XOF1024(plaintext)
         guard await authorizer.isAuthorized(taskID: taskID, plaintextDigest: digest) else {
             throw ParallelCloudSealingError.authorizationDenied
         }
@@ -46,8 +46,7 @@ public struct ParallelCloudSealingAdapter: Sendable {
         )
     }
 
-    private static func sha256(_ data: Data) -> String {
-        // Use the package's existing digest primitive; no transport is performed.
+    private static func blake3XOF1024(_ data: Data) -> String {
         Blake3Hasher.hash(data)
     }
 }
