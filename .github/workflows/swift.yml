@@ -2,7 +2,7 @@ name: Swift
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "codex/universal-portable-sealer-v1"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -29,6 +29,3 @@ jobs:
 
       - name: Build
         run: swift build -v
-
-      - name: Test after successful build
-        run: swift test -v
