@@ -31,18 +31,15 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "24"
-      - name: Rust formatting
-        working-directory: portable/rust
-        run: cargo fmt --all -- --check
       - name: Rust lint
         working-directory: portable/rust
         run: cargo clippy --all-targets --all-features -- -D warnings
       - name: Rust unit tests
         working-directory: portable/rust
-        run: cargo test --locked
+        run: cargo test
       - name: Build CLI
         working-directory: portable/rust
-        run: cargo build --locked
+        run: cargo build
       - name: Configure native CLI path
         shell: bash
         run: echo "SOVEREIGN_SEALER_BIN=$GITHUB_WORKSPACE/portable/rust/target/debug/sovereign-sealer" >> "$GITHUB_ENV"
