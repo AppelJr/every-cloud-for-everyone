@@ -2,15 +2,17 @@ name: Offline dispatcher tests
 
 on:
   push:
-    branches:
-      - main
-      - copilot/portable-sealer-foundation
+    branches: [main, codex/universal-portable-sealer-v1]
   pull_request:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: offline-dispatcher-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   python-tests:
@@ -26,6 +28,9 @@ jobs:
         uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # actions/setup-python v6.0.0
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Validate Python sources
+        working-directory: infrastructure/mcp_authority
+        run: python -m compileall -q .
       - name: Run dispatcher tests
         working-directory: infrastructure/mcp_authority
         run: python -m unittest discover -s tests -v

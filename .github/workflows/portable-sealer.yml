@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: portable-sealer-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   rust-python-node:
     strategy:
