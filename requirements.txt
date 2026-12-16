@@ -1,0 +1,5 @@
+cryptography==51.0.1
+joserfc==1.8.0
+liboqs-python==0.12.0
+blake3==1.0.4
+setuptools==75.6.0
