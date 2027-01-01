@@ -4,7 +4,9 @@ import XCTest
 private struct TestParallelAuthorizer: ParallelCloudEgressAuthorizer {
     let allowed: Bool
     func isAuthorized(taskID: String, plaintextDigest: String) async -> Bool {
-        allowed && !taskID.isEmpty && plaintextDigest.count == 64
+        allowed &&
+        !taskID.isEmpty &&
+        plaintextDigest.count == Blake3Hasher.digestHexCount
     }
 }
 
@@ -34,7 +36,7 @@ final class ParallelCloudSealingAdapterTests: XCTestCase {
             passphrase: "test-passphrase"
         )
         XCTAssertEqual(result.taskID, "task-1")
-        XCTAssertEqual(result.plaintextDigest.count, 64)
+        XCTAssertEqual(result.plaintextDigest.count, Blake3Hasher.digestHexCount)
         XCTAssertNotEqual(result.ciphertext, plaintext)
         XCTAssertFalse(result.salt.isEmpty)
     }
